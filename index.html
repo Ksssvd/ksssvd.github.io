@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>王晶 | 个人网站与作品集</title>
+    <meta name="description" content="AI 产品探索者 · 个人创作者。小剪、Heedful 和五个开源 Skill 的作者。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="王晶 | 个人网站与作品集" />
+    <meta property="og:description" content="AI 产品探索者 · 个人创作者。小剪、Heedful 和五个开源 Skill 的作者。" />
+    <meta property="og:url" content="https://ksssvd.github.io/" />
+    <meta property="og:image" content="https://ksssvd.github.io/assets/avatar.jpg" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/png" href="./assets/favicon.png" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch to English">
+      EN
+    </button>
+
+    <div class="page-shell">
+      <header class="hero-section">
+        <h1 id="hero-title" class="hero-title">用产品思考&#10;以审美创造</h1>
+        <div class="hero-meta">
+          <span id="hero-date" class="hero-date"></span>
+          <span class="hero-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="hero-status-text">独立创作与产品实验</span>
+          </span>
+        </div>
+      </header>
+
+      <main>
+        <section class="bento-grid" aria-label="个人主页核心信息">
+          <!-- Row 1: Profile (2 cols) -->
+          <article class="card card-profile reveal" style="--delay: 0ms">
+            <div class="profile-header">
+              <img
+                id="profile-avatar"
+                class="profile-avatar"
+                src="./assets/avatar.jpg"
+                alt="王晶"
+              />
+              <div>
+                <h2 id="profile-name" class="profile-name">王晶</h2>
+                <p id="profile-subtitle" class="profile-subtitle"></p>
+              </div>
+            </div>
+            <ul id="profile-lines" class="profile-lines"></ul>
+          </article>
+
+          <!-- Row 1: Music (1 col, default paused) -->
+          <article
+            id="music-card"
+            class="card card-music reveal"
+            style="--delay: 70ms"
+            role="button"
+            tabindex="0"
+            aria-pressed="false"
+            aria-label="背景音乐播放开关"
+          >
+            <div class="music-top">
+              <div class="music-orb-wrap">
+                <div class="music-orb"></div>
+              </div>
+              <span id="music-play-pill" class="music-play-pill" aria-hidden="true"></span>
+            </div>
+            <div class="music-info">
+              <span id="music-label" class="music-label"></span>
+              <h3 id="music-title" class="music-title"></h3>
+              <p id="music-artist" class="music-artist"></p>
+              <div id="music-progress" class="music-progress" role="slider" aria-label="音乐进度">
+                <div id="music-progress-fill" class="music-progress-fill"></div>
+              </div>
+              <div class="music-times">
+                <span id="music-cur">0:00</span>
+                <span id="music-dur">3:18</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Rows 1-2: Personal Projects (1 col x 2 rows) -->
+          <article class="card card-projects reveal" style="--delay: 140ms">
+            <h2 id="projects-title" class="card-heading">个人项目</h2>
+            <div id="projects-list" class="projects-list"></div>
+          </article>
+
+          <!-- Row 2: Social Platforms (1 col) -->
+          <article class="card card-social reveal" style="--delay: 180ms">
+            <h2 id="social-title" class="card-heading">社交媒体</h2>
+            <p id="social-desc" class="social-desc"></p>
+            <div id="social-list" class="social-list"></div>
+          </article>
+
+          <!-- Row 2: WeChat QR Contact (2 cols, directly visible) -->
+          <article class="card card-wechat reveal" style="--delay: 240ms">
+            <div class="wechat-left">
+              <div>
+                <h2 id="wechat-title" class="card-heading">微信联系</h2>
+                <p id="wechat-desc" class="wechat-desc" style="margin-top: 10px"></p>
+              </div>
+              <button id="wechat-copy-btn" class="wechat-copy-btn" type="button"></button>
+            </div>
+            <div class="wechat-qr-side">
+              <div class="wechat-qr-frame">
+                <img
+                  id="wechat-qr-img"
+                  src="./assets/wechat-qr.png"
+                  alt="微信二维码"
+                />
+              </div>
+              <span id="wechat-qr-hint" class="wechat-qr-hint"></span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Articles & Videos Showcase -->
+        <section class="works-section reveal" style="--delay: 280ms" aria-label="文章与视频">
+          <div class="works-header">
+            <div>
+              <h2 id="works-title" class="card-heading">文章与视频</h2>
+              <p id="works-subtitle" class="works-subtitle"></p>
+            </div>
+            <div id="works-filters" class="filter-pills" role="group" aria-label="筛选分类"></div>
+          </div>
+          <div id="works-grid" class="works-grid"></div>
+        </section>
+      </main>
+
+      <footer id="site-footer" class="site-footer"></footer>
+    </div>
+
+    <dialog id="qr-dialog" class="qr-dialog" aria-labelledby="qr-dialog-title">
+      <div class="qr-dialog-body">
+        <button type="button" id="qr-dialog-close" class="qr-dialog-close">×</button>
+        <h2 id="qr-dialog-title"></h2>
+        <img id="qr-dialog-img" width="220" height="220" alt="" />
+        <p id="qr-dialog-hint"></p>
+      </div>
+    </dialog>
+
+    <script src="./content.js"></script>
+    <script src="./app.js"></script>
+    <script src="./music-orb.js"></script>
+    <script src="./splash-cursor.js"></script>
+  </body>
+</html>
